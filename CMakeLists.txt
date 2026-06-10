@@ -32,3 +32,8 @@ target_link_libraries(coverart
     ap4
     log
 )
+
+# Android 15+ 16 KB page-size compatibility: 64-bit ELF LOAD segments must be
+# 16 KB-aligned. Set explicitly so the result doesn't depend on the NDK version
+# (only NDK r28+ does this by default).
+target_link_options(coverart PRIVATE "-Wl,-z,max-page-size=16384")
